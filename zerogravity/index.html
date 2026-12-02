@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZERO GRAVITY KZ — Кресла нового поколения, Алматы</title>
 <meta name="description" content="Кресла нового поколения для игр, работы и отдыха. Монитор прямо перед вами. Алматы, доставка по Казахстану.">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#0d0d0c">
 <style>
-:root{--bg:#0a0a0a;--ink:#f2f2f0;--mute:#9b9b95;--line:#3a3a38;--soft:#242422;--acc:#ff4d00;--w:1120px}
+:root{--bg:#0d0d0c;--ink:#ebe8e1;--mute:#a19f98;--line:#2c2c29;--soft:#1c1c1a;--acc:#ff5a1f;--w:1120px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:"Inter","Helvetica Neue",Arial,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
@@ -17,65 +17,96 @@ a{color:inherit;text-decoration:none}
 .mute{color:var(--mute)}
 
 /* top bar */
-header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:2px solid var(--line)}
+header{position:sticky;top:0;z-index:10;background:rgba(13,13,12,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:background .3s}
+header.sc{background:rgba(13,13,12,.92)}
+.prog{position:fixed;left:0;top:0;height:3px;width:0;background:var(--acc);z-index:50}
 .bar{display:flex;justify-content:space-between;align-items:center;height:58px}
 .logo{font-weight:800;letter-spacing:.04em;font-size:15px}
 .bar nav{display:flex;gap:28px;font-size:14px;font-weight:500}
 .bar nav a:hover{color:var(--acc)}
-.btn{display:inline-block;background:var(--ink);color:var(--bg);padding:16px 28px;font-weight:700;font-size:15px;border:2px solid var(--ink);cursor:pointer;transition:.15s}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);padding:16px 28px;font-weight:700;font-size:15px;border:2px solid var(--ink);cursor:pointer;transition:transform .25s cubic-bezier(.2,.7,.2,1),background .25s,color .25s,border-color .25s}
+.btn:hover{transform:translateY(-3px)}
 .btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
 .btn.o{background:transparent;color:var(--ink)}
 .btn.o:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .bar .btn{padding:10px 18px;font-size:13px}
 
 /* hero */
-.hero{border-bottom:2px solid var(--line);background:linear-gradient(90deg,rgba(10,10,10,.93) 0%,rgba(10,10,10,.78) 52%,rgba(10,10,10,.40) 100%),url(img/p1.jpg) center 35%/cover no-repeat}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:-6%;z-index:0;background:linear-gradient(90deg,rgba(13,13,12,.94) 0%,rgba(13,13,12,.8) 52%,rgba(13,13,12,.42) 100%),url(img/p1.jpg) center calc(35% + var(--py,0px))/cover no-repeat;animation:kb 26s ease-in-out infinite alternate;will-change:transform}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.09) translateX(-1.5%)}}
+.hero-g{position:relative;z-index:1}
+.hero-l>div>*,.hero-l>.cta{opacity:0;transform:translateY(26px);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hero-l>div>*:nth-child(1){animation-delay:.1s}
+.hero-l>div>*:nth-child(2){animation-delay:.25s}
+.hero-l>div>*:nth-child(3){animation-delay:.45s}
+.hero-l>.cta{animation-delay:.65s}
+@keyframes up{to{opacity:1;transform:none}}
 .hero-g{display:grid;grid-template-columns:1.15fr .85fr;min-height:560px}
-.hero-l{padding:48px 40px 40px 0;display:flex;flex-direction:column;justify-content:space-between;border-right:2px solid var(--line)}
+.hero-l{padding:48px 40px 40px 0;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--line)}
 .hero h1{font-size:clamp(38px,5.6vw,72px);line-height:.98;letter-spacing:-.045em;font-weight:800;margin:22px 0 26px}
 .hero h1 span{color:var(--acc)}
 .hero p.l{font-size:19px;max-width:480px;color:var(--mute)}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
 .hero-r{display:flex;flex-direction:column}
-.art{flex:1;border-bottom:2px solid var(--line)}
+.art{flex:1;border-bottom:1px solid var(--line)}
 .art svg{width:100%;max-width:380px}
 .facts{display:grid;grid-template-columns:1fr 1fr}
 .facts div{padding:18px 24px;background:rgba(10,10,10,.8)}
-.facts div+div{border-left:2px solid var(--line)}
+.facts div+div{border-left:1px solid var(--line)}
 .facts b{display:block;font-size:30px;letter-spacing:-.03em}
 
+
+.mq{overflow:hidden;border-bottom:1px solid var(--line);padding:18px 0;background:#121210}
+.mq-t{display:flex;width:max-content;animation:mq 28s linear infinite}
+.mq span{font-size:clamp(22px,3.4vw,40px);font-weight:800;letter-spacing:-.03em;padding:0 28px;white-space:nowrap;color:transparent;-webkit-text-stroke:1px #5a5953}
+.mq span.f{color:var(--ink);-webkit-text-stroke:0}
+.mq i{font-style:normal;color:var(--acc);font-size:clamp(22px,3.4vw,40px)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq:hover .mq-t{animation-play-state:paused}
 /* sections */
-section{border-bottom:2px solid var(--line)}
+section{border-bottom:1px solid var(--line)}
 .sec{display:grid;grid-template-columns:200px 1fr;gap:0}
 .sec>.k{padding:56px 24px 0 0}
-.sec>.c{padding:56px 0 64px 40px;border-left:2px solid var(--line)}
+.sec>.c{padding:56px 0 64px 40px;border-left:1px solid var(--line)}
 h2{font-size:clamp(28px,4.4vw,52px);line-height:1.02;letter-spacing:-.04em;font-weight:800;max-width:720px;margin-bottom:36px}
 
-.rows{border-top:2px solid var(--line)}
+.rows{border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:70px 280px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid var(--soft);align-items:baseline}
 .row:last-child{border-bottom:0}
-.row h3{font-size:21px;letter-spacing:-.02em}
+.row{transition:padding .35s cubic-bezier(.2,.7,.2,1),background .35s}
+.row:hover{padding-left:14px;background:rgba(255,255,255,.025)}
+.row h3{font-size:21px;letter-spacing:-.02em;transition:color .3s}
+.row:hover h3{color:var(--acc)}
 .row p{color:var(--mute);font-size:16px}
 
-.modes{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--line)}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
 .modes div{padding:30px 26px 36px}
-.modes div+div{border-left:2px solid var(--line)}
-.modes h3{font-size:30px;letter-spacing:-.03em;margin:12px 0 8px}
+.modes div+div{border-left:1px solid var(--line)}
+.modes div{transition:background .35s}
+.modes div:hover{background:#151513}
+.modes div:hover h3{color:var(--acc)}
+.modes h3{transition:color .3s;font-size:30px;letter-spacing:-.03em;margin:12px 0 8px}
 .modes p{color:var(--mute)}
 
-.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--line)}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line)}
 .quotes blockquote{padding:28px 26px 32px}
-.quotes blockquote+blockquote{border-left:2px solid var(--line)}
+.quotes blockquote+blockquote{border-left:1px solid var(--line)}
+.quotes blockquote{transition:background .35s}
+.quotes blockquote:hover{background:#151513}
 .quotes q{display:block;font-size:22px;line-height:1.15;font-weight:700;letter-spacing:-.025em;quotes:none;margin-bottom:14px}
 .quotes p{color:var(--mute);font-size:15px}
 
-.cat{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--line)}
+.cat{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
 .m{padding:20px 20px 24px;display:flex;flex-direction:column;gap:10px}
-.m+.m{border-left:2px solid var(--line)}
-.ph{height:200px;background:var(--soft) center/cover no-repeat;filter:grayscale(.15) contrast(1.05)}
+.m+.m{border-left:1px solid var(--line)}
+.ph{height:210px;overflow:hidden;background:var(--soft)}
+.ph i{display:block;width:100%;height:100%;background:center/cover no-repeat;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.m:hover .ph i{transform:scale(1.1)}
+.m a:hover{color:var(--acc);border-color:var(--acc)}
 .m h3{font-size:22px;letter-spacing:-.02em}
 .price{font-weight:800;color:var(--acc)}
-.m a{font-weight:700;font-size:14px;border-bottom:2px solid var(--ink);align-self:flex-start}
+.m a{transition:color .25s,border-color .25s;font-weight:700;font-size:14px;border-bottom:2px solid var(--ink);align-self:flex-start}
 
 details{border-bottom:1px solid var(--soft);padding:20px 0}
 summary{cursor:pointer;font-weight:700;font-size:19px;letter-spacing:-.015em;list-style:none;display:flex;justify-content:space-between;gap:16px}
@@ -96,6 +127,9 @@ input:focus,select:focus{outline:0;border-color:var(--acc)}
 .form .btn:hover{background:#fff;color:var(--ink);border-color:#fff}
 .hint{font-size:13px;color:#a8a69f;margin-top:12px}
 
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.hero-l>div>*,.hero-l>.cta{opacity:1;transform:none}}
 footer{background:#0a0a0a;color:#9b9b95;border-top:1px solid var(--line);padding:28px 0 90px;font-size:14px}
 .f{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .f a:hover{color:var(--acc)}
@@ -105,7 +139,7 @@ footer{background:#0a0a0a;color:#9b9b95;border-top:1px solid var(--line);padding
   .bar nav{display:none}
   .hero-g{grid-template-columns:1fr;min-height:0}
   .hero-l{padding:40px 0 36px;border-right:0}
-  .hero-r{border-top:2px solid var(--line);margin:0 -24px}
+  .hero-r{border-top:1px solid var(--line);margin:0 -24px}
   .art{min-height:200px}
   .sec{grid-template-columns:1fr}
   .sec>.k{padding:32px 0 0}
@@ -113,7 +147,7 @@ footer{background:#0a0a0a;color:#9b9b95;border-top:1px solid var(--line);padding
   .row{grid-template-columns:44px 1fr;}
   .row p{grid-column:2}
   .modes,.quotes,.cat{grid-template-columns:1fr}
-  .modes div+div,.quotes blockquote+blockquote,.m+.m{border-left:0;border-top:2px solid var(--line)}
+  .modes div+div,.quotes blockquote+blockquote,.m+.m{border-left:0;border-top:1px solid var(--line)}
   .order .sec>.c{border-left:0}
   .sticky{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20}
   .sticky a{display:block;text-align:center;background:var(--acc);color:#fff;padding:16px;font-weight:800;border-top:2px solid var(--ink)}
@@ -122,7 +156,8 @@ footer{background:#0a0a0a;color:#9b9b95;border-top:1px solid var(--line);padding
 </head>
 <body>
 
-<header>
+<div class="prog" id="prog"></div>
+<header id="hd">
   <div class="w bar">
     <a href="#top" class="logo">ZERO GRAVITY KZ</a>
     <nav><a href="#why">Преимущества</a><a href="#modes">Режимы</a><a href="#models">Модели</a><a href="#faq">Вопросы</a></nav>
@@ -148,12 +183,14 @@ footer{background:#0a0a0a;color:#9b9b95;border-top:1px solid var(--line);padding
     <div class="hero-r">
       <div class="art" aria-hidden="true"></div>
       <div class="facts">
-        <div><b>2 418</b><span class="num mute">подписчиков в Instagram</span></div>
+        <div><b data-count="2418">2 418</b><span class="num mute">подписчиков в Instagram</span></div>
         <div><b>3 режима</b><span class="num mute">Gaming · Work · Relax</span></div>
       </div>
     </div>
   </div>
 </section>
+
+<div class="mq" aria-hidden="true"><div class="mq-t"><span class="f">GAMING</span><i>●</i><span>WORK</span><i>●</i><span class="f">RELAX</span><i>●</i><span>КРЕСЛА НОВОГО ПОКОЛЕНИЯ</span><i>●</i><span class="f">АЛМАТЫ</span><i>●</i><span class="f">GAMING</span><i>●</i><span>WORK</span><i>●</i><span class="f">RELAX</span><i>●</i><span>КРЕСЛА НОВОГО ПОКОЛЕНИЯ</span><i>●</i><span class="f">АЛМАТЫ</span><i>●</i></div></div>
 
 <section id="why">
   <div class="w sec">
@@ -206,9 +243,9 @@ footer{background:#0a0a0a;color:#9b9b95;border-top:1px solid var(--line);padding
       <p class="mute" style="margin:-16px 0 28px;max-width:520px">Комплектацию и цену подберём под ваши задачи. Напишите, и мы ответим.</p>
       <div class="cat">
         <!-- ЗАПОЛНИТЕ: название, фото, цена -->
-        <div class="m"><div class="ph" style="background-image:url(img/p1.jpg)"></div><h3>Модель 1</h3><span class="price">Цена по запросу</span><a href="#order">Уточнить</a></div>
-        <div class="m"><div class="ph" style="background-image:url(img/p2.jpg)"></div><h3>Модель 2</h3><span class="price">Цена по запросу</span><a href="#order">Уточнить</a></div>
-        <div class="m"><div class="ph" style="background-image:url(img/p3.jpg)"></div><h3>Модель 3</h3><span class="price">Цена по запросу</span><a href="#order">Уточнить</a></div>
+        <div class="m"><div class="ph"><i style="background-image:url(img/p1.jpg)"></i></div><h3>Модель 1</h3><span class="price">Цена по запросу</span><a href="#order">Уточнить</a></div>
+        <div class="m"><div class="ph"><i style="background-image:url(img/p2.jpg)"></i></div><h3>Модель 2</h3><span class="price">Цена по запросу</span><a href="#order">Уточнить</a></div>
+        <div class="m"><div class="ph"><i style="background-image:url(img/p3.jpg)"></i></div><h3>Модель 3</h3><span class="price">Цена по запросу</span><a href="#order">Уточнить</a></div>
       </div>
     </div>
   </div>
@@ -280,6 +317,42 @@ var CONFIG = {
   instagram: "zerogravitykz"
 };
 /* ================================================ */
+
+/* ===== эффекты ===== */
+(function(){
+  var hd=document.getElementById("hd"),pr=document.getElementById("prog"),hero=document.querySelector(".hero");
+  function onScroll(){
+    var y=window.scrollY,h=document.documentElement.scrollHeight-innerHeight;
+    pr.style.width=(h>0?y/h*100:0)+"%";
+    hd.classList.toggle("sc",y>20);
+    if(y<innerHeight) hero.style.setProperty("--py",(y*0.18)+"px");
+  }
+  addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+  var sel=".sec .k,.sec h2,.row,.modes>div,.quotes blockquote,.m,details,.form,.cat,.modes,.quotes,.mq";
+  document.querySelectorAll(sel).forEach(function(el){
+    if(el.closest(".hero"))return;
+    var sib=Array.prototype.indexOf.call(el.parentNode.children,el);
+    el.style.setProperty("--d",Math.min(sib,5)*0.09+"s");
+    el.classList.add("rv");
+  });
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}});
+  },{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+  document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+
+  var c=document.querySelector("[data-count]");
+  if(c){
+    var to=+c.dataset.count,t0=null;
+    function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
+    c.textContent="0";
+    setTimeout(function(){requestAnimationFrame(function step(t){
+      if(!t0)t0=t;var p=Math.min((t-t0)/1600,1);
+      c.textContent=fmt(Math.round(to*(1-Math.pow(1-p,3))));
+      if(p<1)requestAnimationFrame(step);
+    })},700);
+  }
+})();
 document.getElementById("f").addEventListener("submit", function(e){
   e.preventDefault();
   var msg = "Здравствуйте! Хочу кресло ZERO GRAVITY.\n" +
