@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZERO GRAVITY KZ — Кресла нового поколения, Алматы</title>
 <meta name="description" content="Кресла нового поколения для игр, работы и отдыха. Монитор прямо перед вами. Алматы, доставка по Казахстану.">
-<meta name="theme-color" content="#f3f1ec">
+<meta name="theme-color" content="#0a0a0a">
 <style>
-:root{--bg:#f3f1ec;--ink:#101010;--mute:#5d5d58;--line:#101010;--soft:#dedbd3;--acc:#ff4d00;--w:1120px}
+:root{--bg:#0a0a0a;--ink:#f2f2f0;--mute:#9b9b95;--line:#3a3a38;--soft:#242422;--acc:#ff4d00;--w:1120px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:"Inter","Helvetica Neue",Arial,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
@@ -29,7 +29,7 @@ header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:2px s
 .bar .btn{padding:10px 18px;font-size:13px}
 
 /* hero */
-.hero{border-bottom:2px solid var(--line)}
+.hero{border-bottom:2px solid var(--line);background:linear-gradient(90deg,rgba(10,10,10,.93) 0%,rgba(10,10,10,.78) 52%,rgba(10,10,10,.40) 100%),url(img/p1.jpg) center 35%/cover no-repeat}
 .hero-g{display:grid;grid-template-columns:1.15fr .85fr;min-height:560px}
 .hero-l{padding:48px 40px 40px 0;display:flex;flex-direction:column;justify-content:space-between;border-right:2px solid var(--line)}
 .hero h1{font-size:clamp(38px,5.6vw,72px);line-height:.98;letter-spacing:-.045em;font-weight:800;margin:22px 0 26px}
@@ -37,10 +37,10 @@ header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:2px s
 .hero p.l{font-size:19px;max-width:480px;color:var(--mute)}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
 .hero-r{display:flex;flex-direction:column}
-.art{flex:1;display:flex;align-items:center;justify-content:center;padding:28px;border-bottom:2px solid var(--line)}
+.art{flex:1;border-bottom:2px solid var(--line)}
 .art svg{width:100%;max-width:380px}
 .facts{display:grid;grid-template-columns:1fr 1fr}
-.facts div{padding:18px 24px}
+.facts div{padding:18px 24px;background:rgba(10,10,10,.8)}
 .facts div+div{border-left:2px solid var(--line)}
 .facts b{display:block;font-size:30px;letter-spacing:-.03em}
 
@@ -72,7 +72,7 @@ h2{font-size:clamp(28px,4.4vw,52px);line-height:1.02;letter-spacing:-.04em;font-
 .cat{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--line)}
 .m{padding:20px 20px 24px;display:flex;flex-direction:column;gap:10px}
 .m+.m{border-left:2px solid var(--line)}
-.ph{height:170px;background:var(--soft);display:grid;place-items:center;color:var(--mute);font-size:13px}
+.ph{height:200px;background:var(--soft) center/cover no-repeat;filter:grayscale(.15) contrast(1.05)}
 .m h3{font-size:22px;letter-spacing:-.02em}
 .price{font-weight:800;color:var(--acc)}
 .m a{font-weight:700;font-size:14px;border-bottom:2px solid var(--ink);align-self:flex-start}
@@ -84,8 +84,8 @@ details[open] summary::after{content:"−"}
 details p{color:var(--mute);margin-top:10px;max-width:560px}
 
 /* order */
-.order{background:var(--ink);color:var(--bg);border-bottom:0}
-.order .sec>.c{border-left-color:#444}
+.order{background:#141413;color:var(--ink);border-bottom:0}
+.order .sec>.c{border-left-color:var(--line)}
 .order h2{color:#fff}
 .form{max-width:520px}
 label{display:block;font-size:12px;font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#a8a69f;margin:18px 0 6px}
@@ -96,7 +96,7 @@ input:focus,select:focus{outline:0;border-color:var(--acc)}
 .form .btn:hover{background:#fff;color:var(--ink);border-color:#fff}
 .hint{font-size:13px;color:#a8a69f;margin-top:12px}
 
-footer{background:var(--ink);color:#a8a69f;border-top:1px solid #444;padding:28px 0 90px;font-size:14px}
+footer{background:#0a0a0a;color:#9b9b95;border-top:1px solid var(--line);padding:28px 0 90px;font-size:14px}
 .f{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .f a:hover{color:var(--acc)}
 .sticky{display:none}
@@ -106,6 +106,7 @@ footer{background:var(--ink);color:#a8a69f;border-top:1px solid #444;padding:28p
   .hero-g{grid-template-columns:1fr;min-height:0}
   .hero-l{padding:40px 0 36px;border-right:0}
   .hero-r{border-top:2px solid var(--line);margin:0 -24px}
+  .art{min-height:200px}
   .sec{grid-template-columns:1fr}
   .sec>.k{padding:32px 0 0}
   .sec>.c{padding:12px 0 44px;border-left:0}
@@ -145,15 +146,7 @@ footer{background:var(--ink);color:#a8a69f;border-top:1px solid #444;padding:28p
       </div>
     </div>
     <div class="hero-r">
-      <div class="art" aria-hidden="true">
-        <svg viewBox="0 0 400 360" fill="none" stroke="#101010" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter">
-          <rect x="196" y="52" width="170" height="100" transform="rotate(-8 281 102)" fill="#f3f1ec"/>
-          <path d="M126 236 L200 150" stroke-width="6"/>
-          <path d="M60 296 L128 206 L176 196 L214 238 L318 246 L330 290" stroke="#ff4d00" stroke-width="16"/>
-          <circle cx="152" cy="168" r="20" fill="#101010"/>
-          <path d="M130 296 V338 M262 290 V338 M100 338 H292"/>
-        </svg>
-      </div>
+      <div class="art" aria-hidden="true"></div>
       <div class="facts">
         <div><b>2 418</b><span class="num mute">подписчиков в Instagram</span></div>
         <div><b>3 режима</b><span class="num mute">Gaming · Work · Relax</span></div>
@@ -213,9 +206,9 @@ footer{background:var(--ink);color:#a8a69f;border-top:1px solid #444;padding:28p
       <p class="mute" style="margin:-16px 0 28px;max-width:520px">Комплектацию и цену подберём под ваши задачи. Напишите, и мы ответим.</p>
       <div class="cat">
         <!-- ЗАПОЛНИТЕ: название, фото, цена -->
-        <div class="m"><div class="ph">фото модели</div><h3>Модель 1</h3><span class="price">Цена по запросу</span><a href="#order">Уточнить</a></div>
-        <div class="m"><div class="ph">фото модели</div><h3>Модель 2</h3><span class="price">Цена по запросу</span><a href="#order">Уточнить</a></div>
-        <div class="m"><div class="ph">фото модели</div><h3>Модель 3</h3><span class="price">Цена по запросу</span><a href="#order">Уточнить</a></div>
+        <div class="m"><div class="ph" style="background-image:url(img/p1.jpg)"></div><h3>Модель 1</h3><span class="price">Цена по запросу</span><a href="#order">Уточнить</a></div>
+        <div class="m"><div class="ph" style="background-image:url(img/p2.jpg)"></div><h3>Модель 2</h3><span class="price">Цена по запросу</span><a href="#order">Уточнить</a></div>
+        <div class="m"><div class="ph" style="background-image:url(img/p3.jpg)"></div><h3>Модель 3</h3><span class="price">Цена по запросу</span><a href="#order">Уточнить</a></div>
       </div>
     </div>
   </div>
